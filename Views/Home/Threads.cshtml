@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Threads & Locks";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Thread Synchronization Demo</h1>
+    <p>Demonstrating race conditions and the use of locks in C#.</p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8 offset-md-2 text-center">
+        <form method="post" asp-action="ThreadsDemo">
+            <p>We will run 100 threads, each incrementing a shared counter 1000 times.</p>
+            <p><strong>Expected Total: 100,000</strong></p>
+            <button type="submit" class="btn btn-danger btn-lg">Run Simulation</button>
+        </form>
+
+        @if (ViewBag.ExpectedCount != null)
+        {
+            <div class="row mt-5">
+                <div class="col-md-6">
+                    <div class="card bg-warning text-dark mb-3">
+                        <div class="card-header">Without Lock (Race Condition)</div>
+                        <div class="card-body">
+                            <h5 class="card-title">@ViewBag.WithoutLockResult</h5>
+                            <p class="card-text">
+                                Because threads are concurrently reading and writing without synchronization, some updates are lost.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card bg-success text-white mb-3">
+                        <div class="card-header">With Lock (Thread Safe)</div>
+                        <div class="card-body">
+                            <h5 class="card-title">@ViewBag.WithLockResult</h5>
+                            <p class="card-text">
+                                The `lock` keyword ensures only one thread updates the counter at a time, preventing data loss.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

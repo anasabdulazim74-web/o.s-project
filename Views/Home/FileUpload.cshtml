@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "File Upload";
+}
+
+<div class="text-center">
+    <h1 class="display-4">File Upload Demo</h1>
+    <p>Upload a file to view its metadata.</p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6 offset-md-3">
+        <form method="post" enctype="multipart/form-data" asp-action="FileUpload">
+            <div class="mb-3">
+                <label for="uploadedFile" class="form-label">Select File</label>
+                <input class="form-control" type="file" id="uploadedFile" name="uploadedFile" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Upload</button>
+        </form>
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-info mt-4">
+                @ViewBag.Message
+            </div>
+        }
+
+        @if (ViewBag.FileName != null)
+        {
+            <div class="card mt-4">
+                <div class="card-header">
+                    Uploaded File Details
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>File Name:</strong> @ViewBag.FileName</li>
+                    <li class="list-group-item"><strong>Size:</strong> @ViewBag.FileSize bytes</li>
+                    <li class="list-group-item"><strong>Content Type:</strong> @ViewBag.ContentType</li>
+                </ul>
+            </div>
+        }
+    </div>
+</div>
